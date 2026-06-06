@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    container_name: floorsignal-postgres
+    environment:
+      POSTGRES_USER: floorsignal
+      POSTGRES_PASSWORD: floorsignal
+      POSTGRES_DB: floorsignal
+    ports:
+      - "5432:5432"
+    volumes:
+      - floorsignal_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U floorsignal -d floorsignal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: floorsignal-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  floorsignal_postgres:

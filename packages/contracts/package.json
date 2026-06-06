@@ -1,0 +1,20 @@
+{
+  "name": "@floorsignal/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "pnpm typecheck",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@floorsignal/domain": "workspace:*",
+    "@floorsignal/machines": "workspace:*",
+    "@floorsignal/observability": "workspace:*",
+    "zod": "^3.24.1"
+  }
+}

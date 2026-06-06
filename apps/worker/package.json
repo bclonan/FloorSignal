@@ -1,0 +1,17 @@
+{
+  "name": "@floorsignal/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "pnpm typecheck",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@floorsignal/config": "workspace:*",
+    "@floorsignal/observability": "workspace:*",
+    "tsx": "^4.19.2"
+  }
+}

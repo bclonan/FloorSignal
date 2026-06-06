@@ -1,0 +1,25 @@
+# FloorSignal Security Checklist
+
+- Public APIs use allowlisted DTOs and `assertPublicPayloadSafe`.
+- Email, legal identity, phone, address, tax data, broker tokens, payout refs, private identity IDs, and fraud signals stay in `identity_vault`.
+- The public profile to private identity mapping exists only inside identity-vault scope.
+- Normal logs use redaction before output.
+- Every identity-vault access writes an access audit log with purpose and reason.
+- Every mutation uses an idempotency key and request hash.
+- Every workflow mutation goes through the backend XState runtime, writes a redacted snapshot, writes a transition audit log, and emits outbox-ready side-effect intents.
+- Workflow snapshot, transition, span, failure, kill-switch, and outbox-intent persistence occurs through one workflow transaction boundary.
+- Retried workflow events with the same event type and idempotency key return the committed transition instead of reapplying from a later state.
+- Invalid workflow transitions create observable failure events and do not mutate route-local workflow state.
+- Machine context is redacted before logs, spans, snapshots, admin views, exports, and replay output.
+- Paper broker is enabled by default; real broker adapters are disabled by feature flags.
+- Broker tokens never reach the frontend.
+- Kill switch blocks new order submission and pauses active subscriptions.
+- Kill-switch override states take precedence over order approval, copy-trade, and automation submission states.
+- Admin state access requires scoped admin permission.
+- Admin workflow replay is dev-only, feature-flagged, and rejects money-moving events.
+- Admin halt controls require a reason, scoped admin authorization, idempotency, audit logging, and outbox emission.
+- Global, broker, symbol, strategy, user, subscription, and agent halt controls are visible in the admin observability report.
+- Disclosure acceptance is required before broker connection and subscription activation.
+- Public signal display is delayed by configuration to reduce re-identification risk.
+- Creator dashboards must not reveal subscriber private identity.
+- Leaderboards and floor feeds must use public handles only.
